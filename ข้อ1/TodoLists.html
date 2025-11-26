@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>toDo List</title>
+    <link rel="stylesheet" href="todolist.css">
+</head>
+
+<body>
+    <h1>Todo list</h1>
+    <input type="text" id="newTaskInput" placeholder="เพิ่มงานใหม่">
+    <button onclick="addTask()">เพิ่มงาน</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        let task = [];
+
+        window.onload = function () {
+            if (localStorage.getItem("task")) {
+                task = JSON.parse(localStorage.getItem("task"));
+            }
+            showTask();
+        }
+
+        function saveTask() {
+            localStorage.setItem("task", JSON.stringify(task));
+        }
+
+        function showTask() {
+            const list = document.getElementById("taskList");
+            list.innerHTML = "";
+
+            task.forEach((t, index) => {
+                const li = document.createElement("li");
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = t.done;
+                checkbox.onclick = function () {
+                    task[index].done = !task[index].done;
+                    saveTask();
+                    showTask();
+                };
+
+                const span = document.createElement("span");
+                span.textContent = t.text;
+                if (t.done) span.classList.add("done");
+
+                const editTask = document.createElement("button");
+                editTask.textContent = "แก้ไข";
+                editTask.onclick = function () {
+                    const newText = prompt("แก้ไขงาน:", t.text);
+                    if (newText !== null) {
+                        const trimmed = newText.trim();
+                        task[index].text = trimmed;
+                        saveTask();
+                        showTask();
+                    }
+                }
+
+                const deleteTask = document.createElement("button");
+                deleteTask.textContent = "ลบ";
+                deleteTask.onclick = function () {
+                    const confirmDelete = window.confirm("คุณแน่ใจหรือว่าต้องการลบงานนี้?");
+                    if (!confirmDelete) return;
+                    task.splice(index, 1);
+                    saveTask();
+                    showTask();
+                }
+
+                li.appendChild(checkbox);
+                li.appendChild(span);
+                li.appendChild(editTask);
+                li.appendChild(deleteTask);
+                list.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            const input = document.getElementById("newTaskInput");
+            const text = input.value.trim();
+
+            task.push({ text: text, done: false });
+            input.value = "";
+
+            saveTask();
+            showTask();
+        }
+    </script>
+</body>
+
+</html>

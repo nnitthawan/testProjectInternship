@@ -1,0 +1,22 @@
+body {
+    font-family: poppins, sans-serif;
+    padding: 20px;
+}
+
+.done {
+    text-decoration: line-through;
+    color: gray;
+}
+
+button {
+    margin-left: 5px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 10px;
+}
