@@ -1,0 +1,45 @@
+SELECT employee.id, employee.name, position.name, company.name
+FROM employee
+JOIN position ON position.id = employee.position_id
+JOIN company ON company_id = employee.company_id;
+
+
+7.SELECT employee.id, employee.name, position.name ,company.name
+FROM employee
+JOIN position ON position.id = employee.position_id
+JOIN company ON company.id = employee.company_id; 
+
+8.UPDATE employee
+SET 'name' = concat(name,'_company4') 
+WHERE company_id = 4
+
+9.SELECT company.id, employee.id, employee.name,
+    employee.salary,company.name
+FROM employee
+JOIN company ON employee.company_id = company.id
+WHERE (employee.company_id, employee.salary) IN (
+    SELECT company_id, MIN(salary)
+    FROM employee
+    GROUP BY company_id
+);
+
+10.SELECT company.id, employee.id, employee.name,
+    employee.salary,company.name
+FROM employee
+JOIN company ON employee.company_id = company.id
+WHERE (employee.company_id, employee.salary) IN (
+    SELECT company_id, MAX(salary)
+    FROM employee
+    GROUP BY company_id
+);
+
+11.SELECT company.id, employee.id,
+    AVG(salary),company.name
+FROM employee
+JOIN company ON employee.company_id = company.id
+GROUP BY company_id;
+
+12.SELECT COUNT(*)
+FROM employee
+WHERE company_id = 2
+AND salary < 20000;
